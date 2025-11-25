@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Educator Exam Questions Set 2</title>
+    <style>
+      :root {
+        --primary-color: #1a73e8; /* Google Blue */
+        --bg-color: #f0f2f5;
+        --card-bg: #ffffff;
+        --text-color: #202124;
+        --border-color: #dadce0;
+        --correct-bg: #e6f4ea;
+        --correct-border: #34a853;
+        --wrong-bg: #fce8e6;
+        --wrong-border: #d93025;
+      }
+
+      body {
+        font-family: "Google Sans", Roboto, Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 20px;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      header {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        text-align: center;
+        border-top: 5px solid var(--primary-color);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: var(--text-color);
+      }
+      p.subtitle {
+        color: #5f6368;
+        margin-top: 5px;
+      }
+
+      .question-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 16px;
+        transition: box-shadow 0.2s;
+      }
+
+      .question-text {
+        font-weight: 500;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+      }
+
+      /* Styles for Multiple Choice/Checkbox */
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .option-label {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        border: 2px solid transparent;
+        border-radius: 4px;
+        background-color: #f8f9fa;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .option-label:hover {
+        background-color: #e8f0fe;
+      }
+      .option-label input {
+        margin-right: 15px;
+        transform: scale(1.2);
+      }
+
+      /* Styles for Matching Questions */
+      .match-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 10px;
+        align-items: center;
+        background: #f8f9fa;
+        padding: 10px;
+        border-radius: 4px;
+      }
+      .match-left {
+        font-weight: 500;
+      }
+      .match-right select {
+        width: 100%;
+        padding: 8px;
+        border-radius: 4px;
+        border: 1px solid #dadce0;
+        font-size: 1rem;
+      }
+
+      /* Results Styling */
+      .correct {
+        background-color: var(--correct-bg) !important;
+        border-color: var(--correct-border) !important;
+        color: #137333;
+      }
+      .wrong {
+        background-color: var(--wrong-bg) !important;
+        border-color: var(--wrong-border) !important;
+        color: #b31412;
+      }
+
+      .status-icon {
+        margin-left: auto;
+        font-weight: bold;
+      }
+      .match-feedback {
+        grid-column: 1 / -1;
+        font-weight: bold;
+        font-size: 0.9em;
+        margin-top: 5px;
+      }
+
+      #submit-btn {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background-color: var(--primary-color);
+        color: white;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+      #submit-btn:hover {
+        background-color: #1557b0;
+      }
+
+      #result-header {
+        display: none;
+        background: var(--primary-color);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      #score-display {
+        font-size: 2rem;
+        font-weight: bold;
+      }
+
+      /* Mobile Responsive Tweaks */
+      @media (max-width: 600px) {
+        .match-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="result-header">
+        <div>Quiz Completed!</div>
+        <div id="score-display">0 / 0</div>
+      </div>
+
+      <header>
+        <h1>Google Educator Exam Questions Set 2</h1>
+        <p class="subtitle">Practice Exam (50 Questions)</p>
+      </header>
+
+      <form id="quiz-form">
+        <!-- Questions injected by JS -->
+      </form>
+
+      <button id="submit-btn" type="button" onclick="calculateScore()">
+        Submit Answers
+      </button>
+    </div>
+
+    <script>
+      // SET 2 QUESTIONS
+      const quizData = [
+        {
+          id: 1,
+          question:
+            "Teachers can share a link to invite students to their Google Classroom class, which makes joining a class much easier.",
+          type: "radio",
+          options: ["True", "False"],
+          correct: [0],
+        },
+        {
+          id: 2,
+          question:
+            "In Google Classroom, all designated co-teachers for a class will be co-hosts in the Google Meet meeting. This will enable co-hosts to start the meeting with the same Meet link without the class teacher needing to be present.",
+          type: "radio",
+          options: ["True", "False"],
+          correct: [0],
+        },
+        {
+          id: 3,
+          question:
+            "A teacher would like to improve communication and discussion between teachers and support staff. What is the most appropriate tool to fulfill this need?",
+          type: "radio",
+          options: [
+            "Use Google Sheets to take minutes during faculty meetings...",
+            "Use Google Groups to easily create an online discussion forum and invite all relevant people to start conversations...",
+            "Use Google Sites to build a website containing all of the school's policy documentation...",
+            "Use Google Drive to create a shared folder...",
+          ],
+          correct: [1],
+        },
+        {
+          id: 4,
+          question:
+            "You'd like to customize your Google Classroom class banner by uploading your own image. Drag and drop the options below to correspond with the steps for customizing your Google Classroom banner.",
+          type: "match",
+          pairs: [
+            { left: "Step 1", right: "Click the 'upload photo' button" },
+            { left: "Step 2", right: "Select photo from your computer" },
+            { left: "Step 3", right: "Crop the image as needed" },
+            {
+              left: "Step 4",
+              right: "Select the Class you want to add the banner to",
+            },
+          ],
+        },
+        {
+          id: 5,
+          question:
+            "Students in your biology class sometimes struggle to understand biological processes, like digestion. What digital activities can help get students more involved in exploring a process?",
+          type: "checkbox",
+          options: [
+            "Students create a diagram in Google Drawings to explain the biological process",
+            "Students print their findings and paste it in their workbook",
+            "Students use Google Search to research the subject",
+            "Teacher shares work completed by students the previous year...",
+            "Teacher gives students relevant textbook chapters...",
+          ],
+          correct: [0, 2],
+        },
+        {
+          id: 6,
+          question:
+            "Teachers can use Google Forms to create surveys, measure student success, administer quizzes, and more. Which of the following is NOT a question option?",
+          type: "radio",
+          options: [
+            "Flash cards",
+            "Multiple choice with grid",
+            "Date",
+            "Drop down",
+          ],
+          correct: [0],
+        },
+        {
+          id: 7,
+          question:
+            "Teachers can use Google Meet to deliver instruction... Which of the following is a true statement about Google Meet:",
+          type: "radio",
+          options: [
+            "Only users can mute themselves.",
+            'At this time, there is no "mute all" feature.',
+            'Meeting hosts are the only users in a meeting who can use the "mute all" feature.',
+            'Meeting hosts and co-hosts are the only users in a meeting who can use the "mute all" feature.',
+          ],
+          correct: [3],
+        },
+        {
+          id: 8,
+          question:
+            "You manage multiple classes and clubs... How can you use the search function in Gmail to locate emails more efficiently?",
+          type: "checkbox",
+          options: [
+            "Search for keywords within emails",
+            "Search for emails containing hyperlinks",
+            "Filter emails that have attachments",
+            "Search for emails within a label",
+            "Search for emails by sender or recipient",
+          ],
+          correct: [0, 2, 3, 4],
+        },
+        {
+          id: 9,
+          question:
+            "A teacher wants to create screencasts to differentiate instruction for her students. What can the teacher do?",
+          type: "radio",
+          options: [
+            "Subscribe to relevant YouTube channels",
+            "Find and share relevant videos on YouTube",
+            "Use Google Search to find appropriate videos for her students",
+            "Search the Chrome Web Store for a screen recorder extension",
+          ],
+          correct: [3],
+        },
+        {
+          id: 10,
+          question:
+            "Your students are starting to think about their future careers and which digital skills they need to develop. Match the Traditional Classroom Skill to the Digital Classroom Skill.",
+          type: "match",
+          pairs: [
+            {
+              left: "Traditional Classroom Skill",
+              right:
+                "Filing paper-based documents in a physical storage area for safe-keeping",
+            },
+            {
+              left: "Digital Classroom Skill",
+              right:
+                "Storing documents in the cloud for easy retrieval and editing",
+            },
+            {
+              left: "Digital Classroom Skill",
+              right:
+                "Finding the best online resource, information and method to solve a problem",
+            },
+            {
+              left: "Digital Classroom Skill",
+              right:
+                "Remote collaboration and teamwork with multiple people for the best results",
+            },
+            {
+              left: "Digital Classroom Skill",
+              right:
+                "Communicating to a wide audience by publishing work online",
+            },
+            {
+              left: "Traditional Classroom Skill",
+              right: "Looking up an answer in a textbook",
+            },
+          ],
+        },
+        {
+          id: 11,
+          question:
+            "You can quickly find what you're looking for on the Internet with Chrome's search features. What functions can you perform?",
+          type: "checkbox",
+          options: [
+            "Highlight and right click a word or phrase on a webpage to find more information.",
+            "Using the right click menu, you find the etymology of the word you highlight.",
+            "Using the Look Up feature, you can find the definition, etymology, translation...",
+            "Using the Find feature, you can find a specific word or phrase on a web page on your computer.",
+          ],
+          correct: [0, 3],
+        },
+        {
+          id: 12,
+          question:
+            "What features can you use in Google Sheets to analyze data efficiently?",
+          type: "checkbox",
+          options: [
+            "Use filters to display required data and hide unwanted data.",
+            "Use charts to visually represent student progress.",
+            'Use the "Scan All" function to locate specific values and student names.',
+            "Protect the sheets to keep an original copy of the data...",
+          ],
+          correct: [0, 1],
+        },
+        {
+          id: 13,
+          question:
+            "Some of your students have asked you to help them set up a lunchtime book club. Why might you recommend they create a Book Club Community on Google Groups instead?",
+          type: "checkbox",
+          options: [
+            "Partially walled communities help students learn how to interact on social sites.",
+            "If the school allows it, students can expand their club by promoting a community to other schools.",
+            "Teachers don't have time to support such student initiatives.",
+            "The Google Groups community application can be used to manage book loans between students.",
+          ],
+          correct: [0, 1],
+        },
+        {
+          id: 14,
+          question:
+            "Select all the types of media which can be easily integrated into a Google Site.",
+          type: "checkbox",
+          options: [
+            "Image",
+            "Video",
+            "Document",
+            "Chart",
+            "Game",
+            "Flash animation",
+          ],
+          correct: [0, 1, 2, 3],
+        },
+        {
+          id: 15,
+          question:
+            "Students in a programming class have asked if you can help them arrange a robotics competition. Match the Google tool to the best way it can facilitate the event.",
+          type: "match",
+          pairs: [
+            { left: "Docs", right: "Creating a print-friendly event schedule" },
+            {
+              left: "Sheets",
+              right:
+                "Creating a sortable project timeline to ensure everyone knows what deadlines and responsibilities they have",
+            },
+            {
+              left: "Forms",
+              right:
+                "Gathering feedback from other programming students on their preferred development tools",
+            },
+            {
+              left: "Slides",
+              right: "Presenting the final solution to an audience",
+            },
+            {
+              left: "Drawings",
+              right: "Creating a flow diagram for the development process",
+            },
+          ],
+        },
+        {
+          id: 16,
+          question:
+            "In Google Sheets, cells, rows, or columns can be formatted to change text or background color if they meet certain conditions. Select all the rules available for conditional formatting.",
+          type: "checkbox",
+          options: [
+            "custom formula is",
+            "is not empty",
+            "text contains",
+            "custom formatting is",
+            "is empty",
+            "date is",
+          ],
+          correct: [0, 1, 2, 4, 5],
+        },
+        {
+          id: 17,
+          question:
+            "You are teaching your students about nutrition and eating habits in other countries. What can you do to give your students first-hand information on this subject without spending any money?",
+          type: "checkbox",
+          options: [
+            "Arrange a Google Meet with a class in a different country for a question and answer discussion session.",
+            "Take your students on an international road trip to try out different foods.",
+            "Invite an overseas student or teacher to come into the class to speak when they are available.",
+            "Host a Google Meet with willing schools around the world to discuss the topic and make it available to watch at a later date.",
+            "Arrange a Google Meet with parents to get permission for students to travel to other countries.",
+          ],
+          correct: [0, 2, 3],
+        },
+        {
+          id: 18,
+          question:
+            "You are explaining to your colleagues how easy it is to install add-ons. What should you explain to your colleagues?",
+          type: "checkbox",
+          options: [
+            "Add-ons can be found in the Chrome web store...",
+            "Add-ons for a Google App can be found and installed from within a Google Doc, Slide, Sheet or Form.",
+            "Add-ons can be found in the Google Play Store...",
+            "Add-ons enhance the functionality of core Google Workspace apps.",
+          ],
+          correct: [1, 3],
+        },
+        {
+          id: 19,
+          question:
+            "You have a class of mixed-ability students, and want to use video to teach all students at the correct pace. How can you use video instruction to achieve this goal?",
+          type: "checkbox",
+          options: [
+            "Use YouTube analytics to track which students have watched which videos...",
+            "Give students instructional videos to watch in their own time, at their own pace, so they can ask questions about it during class",
+            "Use video instruction to cover the lesson material so you can spend more time with individual students that need help",
+            "Give faster students fun videos to watch while they wait for slower students to catch up",
+            "Give students with a slower learning pace access to fun YouTube videos...",
+          ],
+          correct: [1, 2],
+        },
+        {
+          id: 20,
+          question:
+            "Google offers tools that expose students to faraway places. Match the tool to its description.",
+          type: "match",
+          pairs: [
+            {
+              left: "Google Arts & Culture",
+              right:
+                "users can access high-resolution images, watch videos of artworks and cultural artifacts from partner cultural organizations",
+            },
+            {
+              left: "Google Meet",
+              right:
+                "users can interview subject matter experts, sync with another classroom in another country, witness live events and more",
+            },
+            {
+              left: "Google Earth",
+              right:
+                "users can explore the world with satellite imagery and 3D terrain of the entire globe and 3D buildings",
+            },
+            {
+              left: "My Maps",
+              right:
+                "users are able to plot points, draw shapes, create layers, and measure distance",
+            },
+          ],
+        },
+        {
+          id: 21,
+          question:
+            "Shortcuts in Google Drive are pointers to files that are stored in your computers hard drive.",
+          type: "radio",
+          options: ["True", "False"],
+          correct: [1],
+        },
+        {
+          id: 22,
+          question:
+            "In Classroom, you can give a numeric grade, leave comment-only feedback, or do both. You can also return assignments without grades. You can grade and return work from:",
+          type: "checkbox",
+          options: [
+            "the People page",
+            "the Grades page",
+            "the Student work page",
+            "the Classroom grading tool",
+            "the Stream page",
+          ],
+          correct: [1, 2, 3],
+        },
+        {
+          id: 23,
+          question:
+            "As well as being a place to type in URLs from websites, Google Chrome's omnibox (search box) can also:",
+          type: "checkbox",
+          options: [
+            "Work as a calculator",
+            "Give definitions of words",
+            "Correct my students' work for me",
+            "Act as a timer for tasks",
+          ],
+          correct: [0, 1],
+        },
+        {
+          id: 24,
+          question:
+            "You can change the text wrapping of an image in Docs. Select the options that are available in Docs.",
+          type: "checkbox",
+          options: [
+            "Behind text",
+            "On the side of text",
+            "In front of text",
+            "Break text",
+            "In line",
+          ],
+          correct: [0, 2, 3, 4],
+        },
+        {
+          id: 25,
+          question:
+            "When you're done teaching a class in Google Classroom, you can archive it. What happens to an archived class?",
+          type: "radio",
+          options: [
+            "The class is placed in a separate area to preserve the class materials, student work, and posts.",
+            "Students can unenroll from an archived class.",
+            "Students can no longer view the archived class or the class materials.",
+            "The class calendar is removed from your students Google Calendar and is archived.",
+          ],
+          correct: [0],
+        },
+        {
+          id: 26,
+          question:
+            "Move the rows up and down to match the productivity gains to the Google Workspace features for Gmail.",
+          type: "match",
+          pairs: [
+            {
+              left: "View the number of unread messages in your inbox with a quick glance",
+              right: "Unread message icon",
+            },
+            {
+              left: "Quickly accessing additional functionality without using a mouse",
+              right: "Custom keyboard shortcuts",
+            },
+            {
+              left: "Responding to multiple emails quickly with the same reply",
+              right: "Templates",
+            },
+            {
+              left: "View the next conversation instead of your inbox after you delete, archive, snooze, or mute",
+              right: "Auto-advance",
+            },
+          ],
+        },
+        {
+          id: 27,
+          question:
+            "One way to ensure users enter the data you want into a Google Sheet is to provide a drop-down list. What feature allows you to do this?",
+          type: "radio",
+          options: [
+            "Filters",
+            "Data Clean up",
+            "Data validation",
+            "Conditional formatting",
+          ],
+          correct: [2],
+        },
+        {
+          id: 28,
+          question: "How can you make your Google Site more accessible?",
+          type: "checkbox",
+          options: [
+            "Use low-color contrast",
+            "Use informative link text",
+            "Include alt text",
+            "Avoid using text",
+          ],
+          correct: [1, 2],
+        },
+        {
+          id: 29,
+          question:
+            "You can create, edit, and share notes, reports, and checklists with Google Keep and Google Docs. Drag and drop features to each tool.",
+          type: "match",
+          pairs: [
+            { left: "Google Keep", right: "Archive notes & lists" },
+            { left: "Google Keep", right: "Set up reminders for your notes" },
+            { left: "Google Keep", right: "Label, color, or pin notes" },
+            { left: "Google Keep", right: "Save a drawing as a note" },
+            {
+              left: "Google Docs",
+              right: "Use smart compose to help you write faster",
+            },
+            {
+              left: "Google Docs",
+              right: "Use smart canvas to @-mention people, files and meetings",
+            },
+            { left: "Google Docs", right: "Download files as a PDF" },
+          ],
+        },
+        {
+          id: 30,
+          question:
+            "You want your students to watch a long video you produced in YouTube, and then discuss specific sections... What is the most efficient way you can make it easier for students to find specific sections within the video, without leaving YouTube?",
+          type: "radio",
+          options: [
+            "List the key sections, timestamps, and links to specific times in the video in the Comments section of the video.",
+            "Provide a Doc or Sheet listing key sections and their timestamps.",
+            "Edit the video into smaller individual sections with relevant names.",
+            "Provide a table of contents at the start of the video with links to each section.",
+          ],
+          correct: [0],
+        },
+        {
+          id: 31,
+          question:
+            "A teacher is reviewing student assignments and keeps finding incorrect facts supported by unreliable sources. What should the teacher explain to the students about finding online sources?",
+          type: "checkbox",
+          options: [
+            "Check that the website looks reputable and professional.",
+            "Verify all online information with textbooks.",
+            "Check the integrity of the author, and whether they are an expert on the topic.",
+            "Contact the author directly to understand their research.",
+            "They shouldn't trust any information found online.",
+          ],
+          correct: [0, 2],
+        },
+        {
+          id: 32,
+          question:
+            "When a school has a faculty with varying levels of technology adoption and knowledge, what can they do within the school to help support others with using online classroom tools?",
+          type: "checkbox",
+          options: [
+            "Remove less-skilled teachers from teaching roles...",
+            "Send less-skilled teachers to basic computer training sessions...",
+            "Enforce an in-school teacher training curriculum...",
+            "Run workshops led by teachers to increase the level of technology proficiency for less-skilled teachers",
+            "Identify coaches and mentors to work with those less comfortable with online technology",
+          ],
+          correct: [3, 4],
+        },
+        {
+          id: 33,
+          question:
+            "What is the best description and use for Google Scholar in a classroom?",
+          type: "radio",
+          options: [
+            "A chat tool that links students...",
+            "An online thesaurus...",
+            "A useful Search tool to find academic or scholarly sources, for research purposes and citation within original work.",
+            "A curated reading list...",
+          ],
+          correct: [2],
+        },
+        {
+          id: 34,
+          question:
+            "Using Google's GEO tools, students and teachers can create their own maps... Match the GEO tool with the correct class-based activity.",
+          type: "match",
+          pairs: [
+            {
+              left: "Street View",
+              right:
+                "Identify the types of stones used to build the pyramids of Giza.",
+            },
+            {
+              left: "My Maps",
+              right: "Trace Marco Polo's journey through Asia.",
+            },
+            {
+              left: "Google Earth",
+              right:
+                "Create a map of which countries you have visited and calculate the distance you've travelled.",
+            },
+          ],
+        },
+        {
+          id: 35,
+          question:
+            "You want to create a school newspaper with your students. Match the most appropriate tool to the correct step in the process.",
+          type: "match",
+          pairs: [
+            {
+              left: "Sites",
+              right: "Web hosting and publishing the newspaper",
+            },
+            { left: "Google Photos", right: "Storing photos and images" },
+            { left: "Docs", right: "Drafting and editing articles" },
+            { left: "YouTube", right: "Video hosting and editing" },
+            {
+              left: "Calendar",
+              right: "Assigning draft due dates and final deadlines",
+            },
+          ],
+        },
+        {
+          id: 36,
+          question:
+            "Match each scenario with the most effective tool for the job.",
+          type: "match",
+          pairs: [
+            {
+              left: "YouTube",
+              right:
+                "You have found videos that you find engaging and want to share them with the rest of the teachers at your school.",
+            },
+            {
+              left: "Google Calendar",
+              right:
+                "You want to set up office hours for your students to sign up to get support.",
+            },
+            {
+              left: "Google Drive",
+              right:
+                "You have a large volume of useful documents and templates you want to share with your colleagues.",
+            },
+            {
+              left: "Google Sites",
+              right:
+                "You want one location for all class resources, updates, and a calendar.",
+            },
+          ],
+        },
+        {
+          id: 37,
+          question:
+            "Colleagues with edit or comment rights can leave you comments in Google Sheets. To navigate comments, you can:",
+          type: "checkbox",
+          options: [
+            "Conduct a name or Google Workspace account search for your colleague's comments.",
+            "Apply filters to find the most relevant comments for getting your work done when a document is highly collaborative.",
+            "Review comments and conversation threads in a sidebar.",
+            "Set up a Google Chat notification for when you receive comments in a Google Sheet.",
+          ],
+          correct: [1, 2],
+        },
+        {
+          id: 38,
+          question:
+            "Students can use screencast tools to explain how they solved a math problem, practice a presentation, or capture a post-project reflection. Where can students find Chrome extensions?",
+          type: "radio",
+          options: [
+            "Chrome Web Store",
+            "Google Search Advanced Tools",
+            "Google Play for Education",
+            "Chrome Bookmarks",
+          ],
+          correct: [0],
+        },
+        {
+          id: 39,
+          question:
+            "You want to create a classroom full of independent learners. Why should you first teach your class how to search, browse and explore effectively online?",
+          type: "checkbox",
+          options: [
+            "Because YouTube is full of disruptive content",
+            "So students can find answers to their questions quickly",
+            "So students never have to carry paper books again",
+            "Because it's too easy for students to get distracted by online games",
+            "So students will understand how to get assistance beyond their teacher",
+          ],
+          correct: [1, 4],
+        },
+        {
+          id: 40,
+          question:
+            "Guardians play an important role in students' learning. How can a teacher leverage Google Classroom to open communication pathways with guardians?",
+          type: "radio",
+          options: [
+            "A teacher can invite a guardian to a Google Group or Chat.",
+            "A teacher can invite a guardian to receive email summaries about their student's work in class.",
+            "A teacher can use a Google Forms to collect feedback...",
+            "A teacher can use Gmail to send an email to all guardians...",
+          ],
+          correct: [1],
+        },
+        {
+          id: 41,
+          question:
+            "Although textbooks are useful resources, they have multiple drawbacks when compared to digital content. Drag and drop the attributes of digital content and textbook content.",
+          type: "match",
+          pairs: [
+            {
+              left: "Textbook",
+              right: "Physical damage can make content unusable",
+            },
+            {
+              left: "Textbook",
+              right: "A finite number of copies so students may need to share",
+            },
+            {
+              left: "Textbook",
+              right: "Limited amount of information on a given topic",
+            },
+            {
+              left: "Textbook",
+              right:
+                "School policies can restrict the removal of school property from the site",
+            },
+            {
+              left: "Textbook",
+              right: "Information can go out of date very quickly",
+            },
+            {
+              left: "Digital Content",
+              right: "Information can be accessed by anyone, anywhere",
+            },
+            {
+              left: "Digital Content",
+              right:
+                "Additional information can be found to support the primary subject",
+            },
+            {
+              left: "Digital Content",
+              right:
+                "Multiple sources available to verify and challenge information",
+            },
+            {
+              left: "Digital Content",
+              right: "Information is continuously being updated",
+            },
+            {
+              left: "Digital Content",
+              right: "Vast amount of information available on a given topic",
+            },
+          ],
+        },
+        {
+          id: 42,
+          question:
+            "You're using Google Slides to introduce a new class project. Match the Google tool with a way that it can be used within Slides to encourage student participation.",
+          type: "match",
+          pairs: [
+            { left: "Google Docs", right: "Suggestion notepad" },
+            { left: "Google Docs", right: "Additional reference material" },
+            { left: "Google Forms", right: "Gauge understanding" },
+            {
+              left: "Google Forms",
+              right: "Rate the content that is being presented",
+            },
+            { left: "Google Drawings", right: "Graphically design ideas" },
+          ],
+        },
+        {
+          id: 43,
+          question:
+            "You want to use Google Forms and Google Sheets to collect and track different aspects of your students' work. Drag and drop to show how you could use these Google tools effectively.",
+          type: "match",
+          pairs: [
+            {
+              left: "Sheets",
+              right: "Create a gradebook to track student scores",
+            },
+            {
+              left: "Sheets",
+              right: "Analyze trends on a record of books read by students",
+            },
+            { left: "Sheets", right: "Protect collected data from change" },
+            { left: "Forms", right: "Collect anonymous feedback" },
+            { left: "Forms", right: "Check class understanding of a topic" },
+          ],
+        },
+
+        // --- BATCH 8 NEW QUESTIONS ---
+        {
+          id: 44,
+          question: "Match the Google Docs feature to the correct definition.",
+          type: "match",
+          pairs: [
+            {
+              left: "Explore",
+              right:
+                "A tool that helps you search the web for information and images to insert",
+            },
+            {
+              left: "Version History",
+              right: "View and restore previous versions of a document",
+            },
+            {
+              left: "Citation Tool",
+              right: "Add citations and a bibliography",
+            },
+            {
+              left: "Translate",
+              right: "Create a copy of the document in another language",
+            },
+            {
+              left: "Suggestion Mode",
+              right:
+                "Propose edits to a document without changing the original text",
+            },
+          ],
+        },
+        {
+          id: 45,
+          question:
+            "Formative assessments are quick checks that help you understand if your students have understood the material. Why might you use digital tools for these checks?",
+          type: "checkbox",
+          options: [
+            "To give students immediate feedback on their learning",
+            "To reduce the amount of paper you use in the classroom",
+            "To replace all summative assessments",
+            "To collect data on student performance to inform future instruction",
+            "To make grading faster and more efficient",
+          ],
+          correct: [0, 1, 3, 4],
+        },
+        {
+          id: 46,
+          question:
+            "You can set up reminders in Google Keep to help you stay organized. What are the two types of reminders you can set?",
+          type: "checkbox",
+          options: [
+            "Time-based",
+            "Location-based",
+            "Person-based",
+            "Priority-based",
+          ],
+          correct: [0, 1],
+        },
+        {
+          id: 47,
+          question:
+            "Match the Chrome customization option with the correct function.",
+          type: "match",
+          pairs: [
+            {
+              left: "Theme",
+              right: "Changes the background image and color of the browser",
+            },
+            {
+              left: "Bookmarks Bar",
+              right: "Provides quick access to frequently visited sites",
+            },
+            {
+              left: "Startup Pages",
+              right: "Sets which pages open when you launch the browser",
+            },
+            {
+              left: "Extensions",
+              right: "Adds extra functionality to the browser",
+            },
+          ],
+        },
+        {
+          id: 48,
+          question:
+            "You want to add a class calendar to your Google Site to keep students and parents updated on upcoming events. Which Google tool would you embed?",
+          type: "radio",
+          options: [
+            "Google Docs",
+            "Google Calendar",
+            "Google Forms",
+            "Google Sheets",
+          ],
+          correct: [1],
+        },
+        {
+          id: 49,
+          question: "Match the Google Meet layout to its description.",
+          type: "match",
+          pairs: [
+            { left: "Tiled", right: "Shows up to 49 participants in a grid" },
+            {
+              left: "Spotlight",
+              right: "Shows the active speaker or shared screen in full screen",
+            },
+            {
+              left: "Sidebar",
+              right:
+                "Shows the active speaker or shared screen with other participants on the side",
+            },
+            { left: "Auto", right: "Allows Meet to choose the layout for you" },
+          ],
+        },
+        {
+          id: 50,
+          question:
+            "You have thousands of files in your Google Drive. How can you use the advanced search tools to find exactly what you are looking for?",
+          type: "checkbox",
+          options: [
+            "Filter by file type (e.g., Docs, Sheets, PDF)",
+            "Filter by the owner of the file",
+            "Filter by date modified",
+            "Filter by file size",
+            "Filter by location (e.g., specific folder, Trash, Starred)",
+          ],
+          correct: [0, 1, 2, 4],
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+
+        quizData.forEach((q, qIndex) => {
+          const card = document.createElement("div");
+          card.className = "question-card";
+
+          const title = document.createElement("div");
+          title.className = "question-text";
+          title.textContent = `${qIndex + 1}. ${q.question}`;
+          card.appendChild(title);
+
+          // Logic for Standard Questions (Radio/Checkbox)
+          if (q.type === "radio" || q.type === "checkbox") {
+            const optionsDiv = document.createElement("div");
+            optionsDiv.className = "options";
+
+            q.options.forEach((opt, optIndex) => {
+              const label = document.createElement("label");
+              label.className = "option-label";
+              label.id = `q${qIndex}_opt${optIndex}`;
+
+              const input = document.createElement("input");
+              input.type = q.type;
+              input.name = `q${qIndex}`;
+              input.value = optIndex;
+
+              const textSpan = document.createElement("span");
+              textSpan.textContent = opt;
+
+              const statusSpan = document.createElement("span");
+              statusSpan.className = "status-icon";
+              statusSpan.id = `status_${qIndex}_${optIndex}`;
+
+              label.appendChild(input);
+              label.appendChild(textSpan);
+              label.appendChild(statusSpan);
+              optionsDiv.appendChild(label);
+            });
+            card.appendChild(optionsDiv);
+          }
+          // Logic for Matching Questions
+          else if (q.type === "match") {
+            const matchContainer = document.createElement("div");
+
+            // Shuffle right side options for display
+            const rightOptions = q.pairs
+              .map((p) => p.right)
+              .sort(() => Math.random() - 0.5);
+
+            q.pairs.forEach((pair, pIndex) => {
+              const row = document.createElement("div");
+              row.className = "match-row";
+
+              const leftDiv = document.createElement("div");
+              leftDiv.className = "match-left";
+              leftDiv.textContent = pair.left;
+
+              const rightDiv = document.createElement("div");
+              rightDiv.className = "match-right";
+
+              const select = document.createElement("select");
+              select.name = `q${qIndex}_p${pIndex}`;
+              select.id = `q${qIndex}_p${pIndex}`;
+
+              const defaultOpt = document.createElement("option");
+              defaultOpt.text = "Select an answer...";
+              defaultOpt.value = "";
+              select.appendChild(defaultOpt);
+
+              rightOptions.forEach((optVal) => {
+                const opt = document.createElement("option");
+                opt.value = optVal;
+                opt.text = optVal;
+                select.appendChild(opt);
+              });
+
+              rightDiv.appendChild(select);
+              row.appendChild(leftDiv);
+              row.appendChild(rightDiv);
+
+              // Feedback area for this row
+              const feedback = document.createElement("div");
+              feedback.className = "match-feedback";
+              feedback.id = `feedback_q${qIndex}_p${pIndex}`;
+              row.appendChild(feedback);
+
+              matchContainer.appendChild(row);
+            });
+            card.appendChild(matchContainer);
+          }
+
+          form.appendChild(card);
+        });
+      }
+
+      function calculateScore() {
+        let score = 0;
+        const total = quizData.length;
+
+        document.getElementById("submit-btn").style.display = "none";
+
+        quizData.forEach((q, qIndex) => {
+          let isQuestionCorrect = true;
+
+          // Handle Standard Questions
+          if (q.type === "radio" || q.type === "checkbox") {
+            const inputs = document.getElementsByName(`q${qIndex}`);
+            let selectedIndices = [];
+            for (let input of inputs) {
+              if (input.checked) selectedIndices.push(parseInt(input.value));
+              input.disabled = true;
+            }
+
+            if (q.type === "radio") {
+              if (
+                selectedIndices.length === 0 ||
+                !q.correct.includes(selectedIndices[0])
+              )
+                isQuestionCorrect = false;
+            } else {
+              const sortedSelected = selectedIndices.sort().toString();
+              const sortedCorrect = q.correct.sort().toString();
+              if (sortedSelected !== sortedCorrect) isQuestionCorrect = false;
+            }
+
+            q.options.forEach((opt, optIndex) => {
+              const label = document.getElementById(
+                `q${qIndex}_opt${optIndex}`
+              );
+              const status = document.getElementById(
+                `status_${qIndex}_${optIndex}`
+              );
+              const isSelected = selectedIndices.includes(optIndex);
+              const isActuallyCorrect = q.correct.includes(optIndex);
+
+              if (isActuallyCorrect) {
+                label.classList.add("correct");
+                status.textContent = isSelected ? "✅ Correct" : "⚠️ Missing";
+              } else if (isSelected && !isActuallyCorrect) {
+                label.classList.add("wrong");
+                status.textContent = "❌ Incorrect";
+              }
+            });
+          }
+          // Handle Matching Questions
+          else if (q.type === "match") {
+            q.pairs.forEach((pair, pIndex) => {
+              const select = document.getElementById(`q${qIndex}_p${pIndex}`);
+              const feedback = document.getElementById(
+                `feedback_q${qIndex}_p${pIndex}`
+              );
+              const userValue = select.value;
+
+              select.disabled = true;
+
+              if (userValue === pair.right) {
+                feedback.textContent = "✅ Correct";
+                feedback.style.color = "#137333";
+              } else {
+                feedback.textContent = `❌ Incorrect (Correct: ${pair.right})`;
+                feedback.style.color = "#d93025";
+                isQuestionCorrect = false;
+              }
+            });
+          }
+
+          if (isQuestionCorrect) score++;
+        });
+
+        const header = document.getElementById("result-header");
+        const scoreDisplay = document.getElementById("score-display");
+        header.style.display = "block";
+        scoreDisplay.textContent = `${score} / ${total}`;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      renderQuiz();
+    </script>
+  </body>
+</html>
